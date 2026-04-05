@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>News Trader Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-icon">📊</span>
+      <div>
+        <div class="logo-title">News Trader</div>
+        <div class="logo-sub">Red &amp; Orange Folder</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#overview"  class="nav-item active" data-section="overview">
+        <span class="nav-icon">🏠</span> Overview
+      </a>
+      <a href="#news"      class="nav-item" data-section="news">
+        <span class="nav-icon">📰</span> Today's News
+      </a>
+      <a href="#signals"   class="nav-item" data-section="signals">
+        <span class="nav-icon">⚡</span> Signal Log
+      </a>
+      <a href="#levels"    class="nav-item" data-section="levels">
+        <span class="nav-icon">📏</span> News Levels
+      </a>
+      <a href="#sessions"  class="nav-item" data-section="sessions">
+        <span class="nav-icon">🗂</span> Session Log
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="clock" id="clock">{{ now }}</div>
+      <a href="/logout" class="logout-btn">Sign Out</a>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main class="main">
+
+    <!-- Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <h1 class="page-title">Dashboard</h1>
+      </div>
+      <div class="topbar-right">
+        <div class="status-dot" id="statusDot"></div>
+        <span class="status-text" id="statusText">Live</span>
+        <button class="btn-icon" id="refreshBtn" title="Refresh data">⟳</button>
+      </div>
+    </header>
+
+    <!-- Section: Overview / Stats -->
+    <section id="overview" class="section active">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Signals</div>
+          <div class="stat-value" id="statTotal">{{ stats.total }}</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-label">Wins</div>
+          <div class="stat-value" id="statWins">{{ stats.wins }}</div>
+        </div>
+        <div class="stat-card red">
+          <div class="stat-label">Losses</div>
+          <div class="stat-value" id="statLosses">{{ stats.losses }}</div>
+        </div>
+        <div class="stat-card amber">
+          <div class="stat-label">Open</div>
+          <div class="stat-value" id="statOpen">{{ stats.open }}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Win Rate</div>
+          <div class="stat-value" id="statWinRate">{{ stats.win_rate }}%</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Avg RR</div>
+          <div class="stat-value" id="statAvgRR">{{ stats.avg_rr }}R</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Today's Signals</div>
+          <div class="stat-value" id="statToday">{{ stats.today_count }}</div>
+        </div>
+      </div>
+
+      <!-- Instruments legend -->
+      <div class="card">
+        <div class="card-header">Monitored Instruments</div>
+        <div class="instruments-grid">
+          <div class="instrument-badge">
+            <span class="inst-name">AUD/USD</span>
+            <span class="inst-tag">AUDUSD=X</span>
+            <span class="inst-currencies">AUD · USD news</span>
+          </div>
+          <div class="instrument-badge">
+            <span class="inst-name">M6A</span>
+            <span class="inst-tag">AUDUSD=X proxy</span>
+            <span class="inst-currencies">AUD · USD news</span>
+          </div>
+          <div class="instrument-badge">
+            <span class="inst-name">MYM</span>
+            <span class="inst-tag">MYM=F</span>
+            <span class="inst-currencies">USD news only</span>
+          </div>
+          <div class="instrument-badge">
+            <span class="inst-name">BTC/USD</span>
+            <span class="inst-tag">BTC-USD</span>
+            <span class="inst-currencies">Manual</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Strategy legend -->
+      <div class="card">
+        <div class="card-header">Strategy Rules (News Candle)</div>
+        <div class="strategy-rules">
+          <div class="rule">
+            <span class="rule-step">1</span>
+            <div>
+              <strong>30-min News Candle</strong>
+              <p>At release time, capture the 30-min candle High and Low as <em>News High</em> and <em>News Low</em>.</p>
+            </div>
+          </div>
+          <div class="rule">
+            <span class="rule-step">2</span>
+            <div>
+              <strong>Sweep Detection</strong>
+              <p>Monitor 5-min chart. Flag when price temporarily takes out the News High (bearish) or News Low (bullish).</p>
+            </div>
+          </div>
+          <div class="rule">
+            <span class="rule-step">3</span>
+            <div>
+              <strong>Strat Candle Confirmation</strong>
+              <p><strong>Type 1</strong> (Inside Bar) or <strong>Type 3</strong> (Outside Bar) with close in the correct half.</p>
+            </div>
+          </div>
+          <div class="rule">
+            <span class="rule-step">4</span>
+            <div>
+              <strong>RR Filter (≥ 1.2R)</strong>
+              <p>Entry = candle close · Stop = sweep extreme · Target = opposite news level.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Today's News -->
+    <section id="news" class="section">
+      <div class="section-header">
+        <h2>Today's Red &amp; Orange Folder Events</h2>
+        <button class="btn-primary" id="refreshNewsBtn">↻ Fetch News</button>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table class="data-table" id="newsTable">
+            <thead>
+              <tr>
+                <th>Time (ET)</th>
+                <th>Currency</th>
+                <th>Event</th>
+                <th>Impact</th>
+                <th>Instruments</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for ev in events %}
+              <tr>
+                <td class="mono">{{ ev.event_time }}</td>
+                <td>
+                  <span class="currency-badge">{{ ev.currency }}</span>
+                </td>
+                <td>{{ ev.event_name }}</td>
+                <td>
+                  {% if ev.impact == 'High' %}
+                  <span class="impact-badge high">🔴 High</span>
+                  {% else %}
+                  <span class="impact-badge medium">🟠 Medium</span>
+                  {% endif %}
+                </td>
+                <td class="instruments-cell">
+                  {% if ev.currency == 'AUD' %}
+                    <span class="mini-badge">AUD/USD</span>
+                    <span class="mini-badge">M6A</span>
+                  {% elif ev.currency == 'USD' %}
+                    <span class="mini-badge">AUD/USD</span>
+                    <span class="mini-badge">M6A</span>
+                    <span class="mini-badge">MYM</span>
+                  {% endif %}
+                </td>
+              </tr>
+              {% else %}
+              <tr>
+                <td colspan="5" class="empty-row">No news events for today yet. Click "Fetch News" to refresh.</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Signal Log -->
+    <section id="signals" class="section">
+      <div class="section-header">
+        <h2>Signal Log</h2>
+        <div class="filter-group">
+          <select id="outcomeFilter" class="select-input">
+            <option value="">All outcomes</option>
+            <option value="win">Wins</option>
+            <option value="loss">Losses</option>
+            <option value="open">Open</option>
+          </select>
+          <select id="instFilter" class="select-input">
+            <option value="">All instruments</option>
+            <option value="AUD/USD">AUD/USD</option>
+            <option value="M6A">M6A</option>
+            <option value="MYM">MYM</option>
+            <option value="BTC/USD">BTC/USD</option>
+          </select>
+        </div>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table class="data-table" id="signalsTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Date</th>
+                <th>Event</th>
+                <th>Inst.</th>
+                <th>Dir.</th>
+                <th>Entry</th>
+                <th>Stop</th>
+                <th>Target</th>
+                <th>RR</th>
+                <th>Strat</th>
+                <th>Outcome</th>
+                <th>P&amp;L (R)</th>
+              </tr>
+            </thead>
+            <tbody id="signalsTbody">
+              {% for sig in signals %}
+              <tr class="signal-row"
+                  data-outcome="{{ sig.outcome or 'open' }}"
+                  data-instrument="{{ sig.instrument }}">
+                <td class="mono">#{{ sig.id }}</td>
+                <td class="mono small">{{ sig.fired_at[:16] if sig.fired_at else '—' }}</td>
+                <td>
+                  <div>{{ sig.event_name }}</div>
+                  <div class="sub-text">{{ sig.currency or '' }} · {{ sig.impact }}</div>
+                </td>
+                <td><span class="mini-badge">{{ sig.instrument }}</span></td>
+                <td>
+                  {% if sig.direction == 'long' %}
+                  <span class="dir-badge long">▲ Long</span>
+                  {% else %}
+                  <span class="dir-badge short">▼ Short</span>
+                  {% endif %}
+                </td>
+                <td class="mono">{{ "%.5f"|format(sig.entry) }}</td>
+                <td class="mono">{{ "%.5f"|format(sig.stop) }}</td>
+                <td class="mono">{{ "%.5f"|format(sig.target) }}</td>
+                <td class="mono rr">{{ sig.rr }}R</td>
+                <td>
+                  <span class="strat-badge">{{ sig.candle_type }}{{ 'IB' if sig.candle_type == 1 else 'OB' }}</span>
+                  <span class="close-dir {{ sig.candle_close_dir }}">{{ '↑' if sig.candle_close_dir == 'bullish' else '↓' }}</span>
+                </td>
+                <td>
+                  {% if sig.outcome == 'win' %}
+                  <span class="outcome-badge win">✓ Win</span>
+                  {% elif sig.outcome == 'loss' %}
+                  <span class="outcome-badge loss">✗ Loss</span>
+                  {% else %}
+                  <span class="outcome-badge open">⏳ Open</span>
+                  {% endif %}
+                </td>
+                <td class="mono {{ 'positive' if sig.outcome_pnl_r and sig.outcome_pnl_r > 0 else ('negative' if sig.outcome_pnl_r and sig.outcome_pnl_r < 0 else '') }}">
+                  {% if sig.outcome_pnl_r is not none and sig.outcome_pnl_r %}
+                    {{ "+%.2f"|format(sig.outcome_pnl_r) if sig.outcome_pnl_r > 0 else "%.2f"|format(sig.outcome_pnl_r) }}R
+                  {% else %}—{% endif %}
+                </td>
+              </tr>
+              {% else %}
+              <tr>
+                <td colspan="12" class="empty-row">No signals fired yet.</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: News Levels -->
+    <section id="levels" class="section">
+      <div class="section-header">
+        <h2>News Levels (30-min Candles)</h2>
+      </div>
+      <div class="card" id="levelsCard">
+        <div class="table-wrap">
+          <table class="data-table" id="levelsTable">
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Instrument</th>
+                <th>Ticker</th>
+                <th>Candle Time</th>
+                <th>Open</th>
+                <th>High (News High)</th>
+                <th>Low (News Low)</th>
+                <th>Close</th>
+              </tr>
+            </thead>
+            <tbody id="levelsTbody">
+              <tr>
+                <td colspan="8" class="empty-row">Loading…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main><!-- /.main -->
+
+  <!-- Section: Session Log -->
+    <section id="sessions" class="section">
+      <div class="section-header">
+        <h2>Monitor Session Log</h2>
+        <span class="sub-text">WHEN · WHERE · WHY · Result</span>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table class="data-table" id="sessionsTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Date</th>
+                <th>Event</th>
+                <th>Currency</th>
+                <th>Impact</th>
+                <th>Instrument</th>
+                <th>News High</th>
+                <th>News Low</th>
+                <th>Monitor Start</th>
+                <th>Window</th>
+                <th>Status</th>
+                <th>Note</th>
+              </tr>
+            </thead>
+            <tbody id="sessionsTbody">
+              <tr><td colspan="12" class="empty-row">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main><!-- /.main -->
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
