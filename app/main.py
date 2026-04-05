@@ -3,8 +3,11 @@ FastAPI application — dashboard + REST API.
 """
 
 import logging
+import os
 from datetime import datetime, timezone
 from typing import Optional
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 from fastapi import FastAPI, Request, Form, HTTPException, Depends
 from fastapi.responses import HTMLResponse, RedirectResponse, JSONResponse
@@ -33,9 +36,9 @@ app = FastAPI(title="Day Trader News App", docs_url=None, redoc_url=None)
 # Session middleware (used for flash messages)
 app.add_middleware(SessionMiddleware, secret_key=settings.SECRET_KEY)
 
-# Static files and templates
-app.mount("/static", StaticFiles(directory="static"), name="static")
-templates = Jinja2Templates(directory="templates")
+# Static files and templates (absolute paths so Vercel can find them)
+app.mount("/static", StaticFiles(directory=os.path.join(BASE_DIR, "static")), name="static")
+templates = Jinja2Templates(directory=os.path.join(BASE_DIR, "templates"))
 
 
 # ---------------------------------------------------------------------------

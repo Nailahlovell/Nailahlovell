@@ -4,30 +4,12 @@
     {
       "src": "api/index.py",
       "use": "@vercel/python"
-    },
-    {
-      "src": "static/**",
-      "use": "@vercel/static"
     }
   ],
   "routes": [
     {
-      "src": "/static/(.*)",
-      "dest": "/static/$1"
-    },
-    {
       "src": "/(.*)",
       "dest": "api/index.py"
     }
-  ],
-  "env": {
-    "TELEGRAM_BOT_TOKEN": "@telegram_bot_token",
-    "TELEGRAM_CHAT_ID": "@telegram_chat_id",
-    "DASHBOARD_PASSWORD": "@dashboard_password",
-    "SECRET_KEY": "@secret_key",
-    "MIN_RR": "1.2",
-    "MONITOR_HOURS": "2",
-    "FF_TIMEZONE": "US/Eastern",
-    "DATABASE_PATH": "/tmp/trading.db"
-  }
+  ]
 }
