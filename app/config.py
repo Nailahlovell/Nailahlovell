@@ -14,7 +14,7 @@ class Settings:
     # Total time per event from release = 30min (candle) + 120min (monitoring) = 150min.
     MONITOR_HOURS: int = int(os.getenv("MONITOR_HOURS", "2"))
     FF_TIMEZONE: str = os.getenv("FF_TIMEZONE", "US/Eastern")
-    DATABASE_PATH: str = os.getenv("DATABASE_PATH", "trading.db")
+    DATABASE_PATH: str = os.getenv("DATABASE_PATH", "/tmp/trading.db")
     PORT: int = int(os.getenv("PORT", "8000"))
 
     # Instrument → yfinance ticker mapping
