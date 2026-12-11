@@ -16,4 +16,17 @@ I'm naturally curious about how things work, how systems intertwine and what's p
 
 This is where I share some of the things I build, explore and experiment with.
 
+
+### Selected projects
+
+**DIPLEDGR** — Independent financial media & market intelligence by MAVCIE COMPANY.
+
+*Track the event. Trace the exposure.*
+
+Founded and directed by Nailah Lovell. A platform for tracking negative market catalysts and identifying affected companies, assets and market relationships.
+
+[Explore DIPLEDGR](https://www.dipledgr.xyz/) · Beta
+
+**Personal website** — Global markets, emerging technology, applied research, art and humanity.
+
 [nailahlovell.xyz](https://nailahlovell.xyz/)
