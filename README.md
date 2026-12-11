@@ -1,5 +1,7 @@
 # Hi, I'm Nailah 👋🏽
 
+**Developer · Applied Researcher**
+
 **Somewhere between markets, technology, art and humanity.**
 
 *Analog childhood. Digital adulthood. ☺*
@@ -18,13 +20,17 @@ This is where I share some of the things I build, explore and experiment with.
 
 ### Featured development project
 
-**DIPLEDGR** — Independent financial media & market intelligence by MAVCIE COMPANY.
+**DIPLEDGR (Beta)** — Independent financial media & market intelligence by MAVCIE COMPANY.
 
 *Track the event. Trace the exposure.*
 
-Founded and directed by Nailah Lovell. A developer showcase featuring automated market catalyst detection, financial data engineering, asset mapping, persistent storage and a production web interface.
+A developer showcase featuring automated market catalyst detection, financial data engineering, asset mapping, persistent storage and a production web interface.
 
-[Explore DIPLEDGR](https://www.dipledgr.xyz/) · Beta
+[Explore DIPLEDGR](https://www.dipledgr.xyz/)
+
+### Past ventures
+
+**CAT-SCAN** — Earlier market catalyst research and development project.
 
 ---
 
